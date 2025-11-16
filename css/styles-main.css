@@ -1,0 +1,253 @@
+/* ===== ОСНОВНЫЕ СТИЛИ ===== */
+main {
+    margin-top: 100px;
+}
+
+.label {
+    position: relative;
+    z-index: 1;
+}
+
+.label__image {
+    background-image: url(../img/main/image-404-plate-in-head.svg);
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+    min-width: 1230px;
+    min-height: 207px;
+    margin-left: 30px;
+    margin-top: 130px;
+}
+
+/* ===== СЕТКА PLATE И TEXT/PLATES ===== */
+.presentation-plates {
+    display: grid;
+    grid-template-columns: 770px 770px;
+    margin-left: 30px;
+    margin-top: 21px;
+    gap: 0;
+}
+
+.presentation-plates__image {
+    width: 770px;
+    height: 930px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* ===== ЛЕВЫЙ БЛОК - PLATE ===== */
+.plate {
+    background-image: url(../img/main/plate-in-heand.jpg);
+    position: sticky;
+    top: 100px; /* Прилипает к хедеру */
+    height: 930px; /* Фиксированная высота как у правого блока */
+}
+
+/* ===== ПРАВЫЙ БЛОК - TEXT И PLATES КАК ЕДИНОЕ ЦЕЛОЕ ===== */
+.text-plates-container {
+    position: relative;
+    width: 770px;
+    height: 1860px; /* Высота text + plates (930px * 2) */
+    overflow: hidden; /* ОСНОВНОЕ ИСПРАВЛЕНИЕ - скрываем выходящее за границы */
+}
+
+/* Text - верхняя часть */
+.text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 930px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    z-index: 2;
+}
+
+.text p {
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+    padding: 40px;
+}
+
+/* Plates - нижняя часть, сразу под text */
+.plates {
+    background-image: url(../img/main/columns-plates.jpg);
+    position: absolute;
+    top: 930px; /* Начинается сразу под text */
+    left: 0;
+    width: 100%;
+    height: 930px;
+    z-index: 1;
+}
+
+/* ===== ЛОГИКА СКРОЛЛА - КАК СОСТАВ ПАРОВОЗА ===== */
+
+/* Весь правый блок скроллится вверх как единое целое */
+text-plates-container {
+    animation: textPlatesScroll auto linear;
+    animation-timeline: scroll(block root);
+    /* Анимация работает пока правый блок полностью не проскроллится */
+    animation-range: 0% calc(100% - 100px);
+}
+
+@keyframes textPlatesScroll {
+    0% {
+        transform: translateY(0); /* Начальная позиция - виден только text */
+    }
+    100% {
+        transform: translateY(-930px); /* Сдвигаемся на высоту text - теперь виден только plates */
+    }
+}
+
+/* ===== ОБЛАСТЬ СКРОЛЛА ===== */
+.scroll-container {
+    position: relative;
+    height: 1860px; /* Высота равна высоте правого блока (930px * 2) */
+}
+
+.sticky-section {
+    position: sticky;
+    top: 100px;
+    height: 930px; /* Высота видимой области = высота левого блока */
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+
+.content-after-scroll {
+    height: 2000px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #333;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1599px) {
+    .presentation-plates {
+        grid-template-columns: 600px 600px;
+        margin-left: 20px;
+    }
+    .presentation-plates__image,
+    .text-plates-container {
+        width: 600px;
+    }
+    .plate {
+        height: 725px; /* Добавляем высоту для левого блока */
+    }
+    .text,
+    .plates {
+        height: 725px;
+    }
+    .plates {
+        top: 725px;
+    }
+    .text-plates-container {
+        height: 1450px; /* 725px * 2 */
+    }
+    .sticky-section {
+        height: 725px; /* Обновляем высоту sticky-секции */
+    }
+    @keyframes textPlatesScroll {
+        100% {
+            transform: translateY(-725px);
+        }
+    }
+}
+
+@media (max-width: 1199px) {
+    .presentation-plates {
+        grid-template-columns: 480px 480px;
+        margin-left: 15px;
+    }
+    .presentation-plates__image,
+    .text-plates-container {
+        width: 480px;
+    }
+    .plate {
+        height: 580px;
+    }
+    .text,
+    .plates {
+        height: 580px;
+    }
+    .plates {
+        top: 580px;
+    }
+    .text-plates-container {
+        height: 1160px; /* 580px * 2 */
+    }
+    .sticky-section {
+        height: 580px;
+    }
+    @keyframes textPlatesScroll {
+        100% {
+            transform: translateY(-580px);
+        }
+    }
+}
+
+@media (max-width: 959px) {
+    .presentation-plates {
+        grid-template-columns: 1fr;
+        margin-left: 10px;
+    }
+    .presentation-plates__image,
+    .text-plates-container {
+        width: 100%;
+    }
+    .plate {
+        height: 400px;
+    }
+    .text,
+    .plates {
+        height: 400px;
+    }
+    .plates {
+        top: 400px;
+    }
+    .text-plates-container {
+        height: 800px; /* 400px * 2 */
+    }
+    .sticky-section {
+        height: 400px;
+    }
+    @keyframes textPlatesScroll {
+        100% {
+            transform: translateY(-400px);
+        }
+    }
+}
+
+@media (max-width: 639px) {
+    .presentation-plates {
+        margin-left: 5px;
+    }
+    .plate {
+        height: 300px;
+    }
+    .text,
+    .plates {
+        height: 300px;
+    }
+    .plates {
+        top: 300px;
+    }
+    .text-plates-container {
+        height: 600px; /* 300px * 2 */
+    }
+    .sticky-section {
+        height: 300px;
+    }
+    @keyframes textPlatesScroll {
+        100% {
+            transform: translateY(-300px);
+        }
+    }
+}

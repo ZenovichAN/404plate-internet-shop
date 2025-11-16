@@ -1,0 +1,602 @@
+/* Стили для header */
+.header {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr max-content 1fr; /* 3 колонки: меню-лого-иконки */
+    grid-template-rows: 1fr;
+    align-items: center;
+    position: fixed; /* Фиксируем хедер вверху */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    z-index: 1000;/* Поверх всех элементов */
+    /* box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); */
+}
+
+.header-link__links {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header-icons {
+    justify-content: flex-end;
+}
+
+.icon-for-38,
+.icon-for-28 {
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Стили для бургер-кнопки (скрыта по умолчанию) */
+.menu-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    z-index: 1000;
+}
+
+.menu-burger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: #333;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+/* Для десктопов */
+@media (min-width: 1600px) {
+    /*когда ширина окна браузера 1600px или больше*/
+    .header {
+        padding: 30px 20px 0 30px; /*падинги всего хедера*/
+        /* max-width: 1920px; */
+        /* Ограничиваем максимальную ширину */
+    }
+    .header-link__links {
+        padding-left: 2px;
+        font-weight: 400;
+        font-size: 20px;
+        gap: 30px; /* Отступ между ссылками*/
+    }
+
+    .logo {
+        width: 225px;
+        height: 38px;
+    }
+    .icon-for-38 {
+        width: 28px;
+        height: 28px;
+    }
+    .header-icons {
+        display: flex;
+        /* padding-right: 0px; */
+        padding-top: 7px;
+    }
+    .header-icons__icons {
+        display: flex;
+        gap: 24px;
+    }
+    .header-icon-search {
+        background-image: url(/img/header/Icons-search.svg);
+    }
+
+    .header-icon-favorite {
+        background-image: url(/img/header/Icons-likes.svg);
+    }
+
+    .header-icon-profile {
+        background-image: url(/img/header/Icons-login.svg);
+    }
+
+    .header-icon-basket {
+        background-image: url(/img/header/Icons-basket.svg);
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1599px) {
+    /*когда ширина окна браузера от 1200px до 1599px включительно*/
+    .header {
+        padding: 20px 20px 0; /*падинги всего хедера*/
+    }
+
+    .header-link__links {
+        margin-left: -7px;
+        font-weight: 400;
+        font-size: 18px;
+        gap: 20px; /* Отступ между ссылками*/
+    }
+
+    .logo {
+        width: 166px;
+        height: 28px;
+    }
+
+    .header-icons {
+        /* gap: 10px; */
+        display: flex;
+        margin-right: -6px;
+        padding-top: 3px;
+    }
+    .header-icons__icons {
+        display: flex;
+        gap: 10px; /* Отступ между иконками. регулировать при каждом разрешении*/
+    }
+    .icon-for-28 {
+        width: 28px;
+        height: 28px;
+    }
+
+    .header-icon-search {
+        background-image: url(/img/header/Icon=Search\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-favorite {
+        background-image: url(/img/header/Icon=Favorite\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-profile {
+        background-image: url(/img/header/Icon=Profile\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-basket {
+        background-image: url(/img/header/Icon=Bag\,\ Resolution=1200\,\ State=Default.svg);
+    }
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+    /*когда ширина окна браузера от 9600px до 1199px включительно*/
+    .header {
+        padding: 26px 20px 0; /*падинги всего хедера*/
+    }
+
+    .header-link__links {
+        margin-left: -7px;
+        font-weight: 400;
+        font-size: 18px;
+        gap: 20px; /* Отступ между ссылками*/
+    }
+
+    .logo {
+        width: 166px;
+        height: 28px;
+    }
+
+    .header-icons {
+        /* gap: 10px; */
+        display: flex;
+        margin-right: -6px;
+        padding-top: 3px;
+    }
+    .header-icons__icons {
+        display: flex;
+        gap: 14px; /* Отступ между иконками. регулировать при каждом разрешении*/
+    }
+    .icon-for-28 {
+        width: 33px;
+        height: 33px;
+    }
+
+    .header-icon-search {
+        background-image: url(/img/header/Icon=Search\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-favorite {
+        background-image: url(/img/header/Icon=Favorite\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-profile {
+        background-image: url(/img/header/Icon=Profile\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-basket {
+        background-image: url(/img/header/Icon=Bag\,\ Resolution=1200\,\ State=Default.svg);
+    }
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+    /*когда ширина окна браузера от 640px до 959px включительно*/
+    .header {
+        padding: 17px 17px 0; /*падинги всего хедера*/
+        position: relative; /*  ДЛЯ АБСОЛЮТНОГО ПОЗИЦИОНИРОВАНИЯ МЕНЮ */
+        display: flex; /*  РАСПОЛАГАЕМ ЭЛЕМЕНТЫ В ЛИНИЮ */
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /*  ЕСЛИ НЕ ПОМЕСТЯТСЯ - ПЕРЕНОС НА НОВУЮ СТРОКУ */
+    }
+
+    /*  СКРЫВАЕМ ОБЫЧНОЕ МЕНЮ ПО УМОЛЧАНИЮ */
+    .header-link {
+        display: none;
+        position: absolute; /*  ВЫРЫВАЕМ ИЗ ПОТОКА */
+        top: 100%; /*  РАСПОЛАГАЕМ ПРЯМО ПОД ХЕДЕРОМ */
+        left: 0;
+        width: 100%; /*  НА ВСЮ ШИРИНУ ЭКРАНА */
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /*  ТЕНЬ ДЛЯ ЭФФЕКТА */
+        padding: 20px;
+        z-index: 999; /*  ЧТОБЫ БЫЛО ПОВЕРХ ДРУГИХ ЭЛЕМЕНТОВ */
+    }
+
+    /*  ПОКАЗЫВАЕМ МЕНЮ КОГДА АКТИВНО (ПРИ КЛИКЕ НА БУРГЕР) */
+    .header-link.active {
+        display: block;
+    }
+
+    /*  СТИЛИ ДЛЯ МОБИЛЬНОГО МЕНЮ */
+    .header-link__links {
+        flex-direction: column; /*  ССЫЛКИ В КОЛОНКУ */
+        gap: 15px !important; /*  ОТСТУП МЕЖДУ ССЫЛКАМИ */
+        margin-left: 0 !important; /*  СБРАСЫВАЕМ ОТСТУП */
+        font-weight: 400;
+        font-size: 18px;
+    }
+
+    .header-link__links li {
+        width: 100%; /*  КАЖДЫЙ ПУНКТ НА ВСЮ ШИРИНУ */
+    }
+
+    .header-link__links a {
+        display: block; /*  ССЫЛКА КАК БЛОК */
+        padding: 12px 20px; /*  ПАДИНГИ ДЛЯ УДОБНОГО КЛИКА */
+        border-bottom: 1px solid #f0f0f0; /*  РАЗДЕЛИТЕЛИ */
+        font-size: 16px;
+    }
+
+    .header-link__links a:hover {
+        background-color: #f8f8f8; /*  ПОДСВЕТКА ПРИ НАВЕДЕНИИ */
+    }
+
+    /* ЛОГОТИП */
+    .logo {
+        width: 166px;
+        height: 28px;
+        order: 1; /*  ЛОГО ПО ЦЕНТРУ (1 - СРЕДНЯЯ ПОЗИЦИЯ) */
+    }
+
+    /* ИКОНКИ */
+    .header-icons {
+        display: flex;
+        margin-right: -8px;
+        padding-top: 5px;
+        order: 2; /*  ИКОНКИ СПРАВА (2 - ПОСЛЕДНЯЯ ПОЗИЦИЯ) */
+    }
+
+    .header-icons__icons {
+        display: flex;
+        gap: 18px; /* Отступ между иконками. регулировать при каждом разрешении*/
+    }
+
+    .icon-for-28 {
+        width: 33px;
+        height: 33px;
+    }
+
+    /* СТИЛИ ИКОНОК */
+    .header-icon-search {
+        background-image: url(/img/header/Icon=Search\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-favorite {
+        background-image: url(/img/header/Icon=Favorite\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-profile {
+        background-image: url(/img/header/Icon=Profile\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-basket {
+        background-image: url(/img/header/Icon=Bag\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    /*СТИЛИ БУРГЕРА */
+    .menu-burger {
+        display: flex; /*  ПОКАЗЫВАЕМ БУРГЕР В ЭТОМ ДИАПАЗОНЕ */
+        flex-direction: column; /*  ПОЛОСКИ ВЕРТИКАЛЬНО */
+        justify-content: space-between; /*   РАВНОМЕРНОЕ РАСПРЕДЕЛЕНИЕ */
+        width: 50px;
+        height: 33px;
+        margin-left: 15px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        order: 2; /*  БУРГЕР center (2 - two ПОЗИЦИЯ) */
+    }
+
+    .menu-burger span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background-color: #333;
+        transition: all 0.3s ease; /*  ПЛАВНАЯ АНИМАЦИЯ */
+        border-radius: 2px;
+    }
+
+    /*  АНИМАЦИЯ БУРГЕРА ПРИ ОТКРЫТИИ*/
+    .menu-burger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(15px, 15px);
+    }
+
+    .menu-burger.active span:nth-child(2) {
+        opacity: 0; /*  СКРЫВАЕМ СРЕДНЮЮ ПОЛОСКУ */
+    }
+
+    .menu-burger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+    .header {
+        padding: 13px 3px 0; /*падинги всего хедера*/
+        position: relative; /*  ДЛЯ АБСОЛЮТНОГО ПОЗИЦИОНИРОВАНИЯ МЕНЮ */
+        display: flex; /*  РАСПОЛАГАЕМ ЭЛЕМЕНТЫ В ЛИНИЮ */
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /*  ЕСЛИ НЕ ПОМЕСТЯТСЯ - ПЕРЕНОС НА НОВУЮ СТРОКУ */
+    }
+
+    /*  СКРЫВАЕМ ОБЫЧНОЕ МЕНЮ ПО УМОЛЧАНИЮ */
+    .header-link {
+        display: none;
+        position: absolute; /*  ВЫРЫВАЕМ ИЗ ПОТОКА */
+        top: 100%; /*  РАСПОЛАГАЕМ ПРЯМО ПОД ХЕДЕРОМ */
+        left: 0;
+        width: 100%; /*  НА ВСЮ ШИРИНУ ЭКРАНА */
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /*  ТЕНЬ ДЛЯ ЭФФЕКТА */
+        padding: 20px;
+        z-index: 999; /*  ЧТОБЫ БЫЛО ПОВЕРХ ДРУГИХ ЭЛЕМЕНТОВ */
+    }
+
+    /*  ПОКАЗЫВАЕМ МЕНЮ КОГДА АКТИВНО (ПРИ КЛИКЕ НА БУРГЕР) */
+    .header-link.active {
+        display: block;
+    }
+
+    /*  СТИЛИ ДЛЯ МОБИЛЬНОГО МЕНЮ */
+    .header-link__links {
+        flex-direction: column; /*  ССЫЛКИ В КОЛОНКУ */
+        gap: 15px !important; /*  ОТСТУП МЕЖДУ ССЫЛКАМИ */
+        margin-left: 0 !important; /*  СБРАСЫВАЕМ ОТСТУП */
+        font-weight: 400;
+        font-size: 18px;
+    }
+
+    .header-link__links li {
+        width: 100%; /*  КАЖДЫЙ ПУНКТ НА ВСЮ ШИРИНУ */
+    }
+
+    .header-link__links a {
+        display: block; /*  ССЫЛКА КАК БЛОК */
+        padding: 12px 20px; /*  ПАДИНГИ ДЛЯ УДОБНОГО КЛИКА */
+        border-bottom: 1px solid #f0f0f0; /*  РАЗДЕЛИТЕЛИ */
+        font-size: 16px;
+    }
+
+    .header-link__links a:hover {
+        background-color: #f8f8f8; /*  ПОДСВЕТКА ПРИ НАВЕДЕНИИ */
+    }
+
+    /* ЛОГОТИП */
+    .logo {
+        display: none;
+    }
+
+    /* ИКОНКИ */
+    .header-icons {
+        display: flex;
+        /* margin-right: 0px; */
+        padding-top: 5px;
+        /* order: 2;  */
+        /*  ИКОНКИ СПРАВА (2 - ПОСЛЕДНЯЯ ПОЗИЦИЯ) */
+    }
+
+    .header-icons__icons {
+        display: flex;
+        gap: 18px; /* Отступ между иконками. регулировать при каждом разрешении*/
+    }
+
+    .icon-for-28 {
+        width: 33px;
+        height: 33px;
+    }
+
+    /* СТИЛИ ИКОНОК */
+    .header-icon-search {
+        background-image: url(/img/header/Icon=Search\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-favorite {
+        background-image: url(/img/header/Icon=Favorite\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-profile {
+        background-image: url(/img/header/Icon=Profile\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-basket {
+        background-image: url(/img/header/Icon=Bag\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    /*СТИЛИ БУРГЕРА */
+    .menu-burger {
+        display: flex; /*  ПОКАЗЫВАЕМ БУРГЕР В ЭТОМ ДИАПАЗОНЕ */
+        flex-direction: column; /*  ПОЛОСКИ ВЕРТИКАЛЬНО */
+        justify-content: space-between; /*   РАВНОМЕРНОЕ РАСПРЕДЕЛЕНИЕ */
+        width: 50px;
+        height: 33px;
+        margin-left: 15px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        order: 0; /*  БУРГЕР letf (0 - zero ПОЗИЦИЯ) */
+    }
+
+    .menu-burger span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background-color: #333;
+        transition: all 0.3s ease; /*  ПЛАВНАЯ АНИМАЦИЯ */
+        border-radius: 2px;
+    }
+
+    /*  АНИМАЦИЯ БУРГЕРА ПРИ ОТКРЫТИИ*/
+    .menu-burger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(15px, 15px);
+    }
+
+    .menu-burger.active span:nth-child(2) {
+        opacity: 0; /*  СКРЫВАЕМ СРЕДНЮЮ ПОЛОСКУ */
+    }
+
+    .menu-burger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+}
+
+@media (min-width: 320px) and (max-width: 479px) {
+    .header {
+        padding: 11px 3px 0; /*падинги всего хедера*/
+        position: relative; /*  ДЛЯ АБСОЛЮТНОГО ПОЗИЦИОНИРОВАНИЯ МЕНЮ */
+        display: flex; /*  РАСПОЛАГАЕМ ЭЛЕМЕНТЫ В ЛИНИЮ */
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /*  ЕСЛИ НЕ ПОМЕСТЯТСЯ - ПЕРЕНОС НА НОВУЮ СТРОКУ */
+    }
+
+    /*  СКРЫВАЕМ ОБЫЧНОЕ МЕНЮ ПО УМОЛЧАНИЮ */
+    .header-link {
+        display: none;
+        position: absolute; /*  ВЫРЫВАЕМ ИЗ ПОТОКА */
+        top: 100%; /*  РАСПОЛАГАЕМ ПРЯМО ПОД ХЕДЕРОМ */
+        left: 0;
+        width: 100%; /*  НА ВСЮ ШИРИНУ ЭКРАНА */
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /*  ТЕНЬ ДЛЯ ЭФФЕКТА */
+        padding: 20px;
+        z-index: 999; /*  ЧТОБЫ БЫЛО ПОВЕРХ ДРУГИХ ЭЛЕМЕНТОВ */
+    }
+
+    /*  ПОКАЗЫВАЕМ МЕНЮ КОГДА АКТИВНО (ПРИ КЛИКЕ НА БУРГЕР) */
+    .header-link.active {
+        display: block;
+    }
+
+    /*  СТИЛИ ДЛЯ МОБИЛЬНОГО МЕНЮ */
+    .header-link__links {
+        flex-direction: column; /*  ССЫЛКИ В КОЛОНКУ */
+        gap: 15px !important; /*  ОТСТУП МЕЖДУ ССЫЛКАМИ */
+        margin-left: 0 !important; /*  СБРАСЫВАЕМ ОТСТУП */
+        font-weight: 400;
+        font-size: 18px;
+    }
+
+    .header-link__links li {
+        width: 100%; /*  КАЖДЫЙ ПУНКТ НА ВСЮ ШИРИНУ */
+    }
+
+    .header-link__links a {
+        display: block; /*  ССЫЛКА КАК БЛОК */
+        padding: 12px 20px; /*  ПАДИНГИ ДЛЯ УДОБНОГО КЛИКА */
+        border-bottom: 1px solid #f0f0f0; /*  РАЗДЕЛИТЕЛИ */
+        font-size: 16px;
+    }
+
+    .header-link__links a:hover {
+        background-color: #f8f8f8; /*  ПОДСВЕТКА ПРИ НАВЕДЕНИИ */
+    }
+
+    /* ЛОГОТИП */
+    .logo {
+        display: none;
+    }
+
+    /* ИКОНКИ */
+    .header-icons {
+        display: flex;
+        /* margin-right: 0px; */
+        padding-top: 5px;
+        /* order: 2;  */
+        /*  ИКОНКИ СПРАВА (2 - ПОСЛЕДНЯЯ ПОЗИЦИЯ) */
+    }
+
+    .header-icons__icons {
+        display: flex;
+        gap: 18px; /* Отступ между иконками. регулировать при каждом разрешении*/
+    }
+
+    .icon-for-28 {
+        width: 33px;
+        height: 33px;
+    }
+
+    /* СТИЛИ ИКОНОК */
+    .header-icon-search {
+        background-image: url(/img/header/Icon=Search\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-favorite {
+        background-image: url(/img/header/Icon=Favorite\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-profile {
+        background-image: url(/img/header/Icon=Profile\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    .header-icon-basket {
+        background-image: url(/img/header/Icon=Bag\,\ Resolution=1200\,\ State=Default.svg);
+    }
+
+    /*СТИЛИ БУРГЕРА */
+    .menu-burger {
+        display: flex; /*  ПОКАЗЫВАЕМ БУРГЕР В ЭТОМ ДИАПАЗОНЕ */
+        flex-direction: column; /*  ПОЛОСКИ ВЕРТИКАЛЬНО */
+        justify-content: space-between; /*   РАВНОМЕРНОЕ РАСПРЕДЕЛЕНИЕ */
+        width: 50px;
+        height: 33px;
+        margin-left: 12px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        order: 0; /*  БУРГЕР letf (0 - zero ПОЗИЦИЯ) */
+    }
+
+    .menu-burger span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background-color: #333;
+        transition: all 0.3s ease; /*  ПЛАВНАЯ АНИМАЦИЯ */
+        border-radius: 2px;
+    }
+
+    /*  АНИМАЦИЯ БУРГЕРА ПРИ ОТКРЫТИИ*/
+    .menu-burger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(15px, 15px);
+    }
+
+    .menu-burger.active span:nth-child(2) {
+        opacity: 0; /*  СКРЫВАЕМ СРЕДНЮЮ ПОЛОСКУ */
+    }
+
+    .menu-burger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+}
